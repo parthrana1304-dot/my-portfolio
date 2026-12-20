@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Parth Rana — Full Stack &amp; Python Developer</title>
+    <meta name="claude:search"
+        content="Personal portfolio website of Parth Rana, a full stack and Python developer from Surat, India. Sections cover about, skills, internship experience, projects, education and contact. Dark, modern single-page developer portfolio with a purple-cyan glow.">
+    <meta name="description"
+        content="Parth Rana — Full Stack & Python Developer (Django, DRF, React, Next.js). Based in Surat, Gujarat.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#05050a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05050a;
+            --surface: #0d0d18;
+            --surface2: #141426;
+            --border: #23233a;
+            --text: #ededf7;
+            --muted: #9a9ab5;
+            --accent: #8b5cf6;
+            --accent2: #22d3ee;
+            --grad: linear-gradient(135deg, #8b5cf6, #22d3ee);
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            color-scheme: dark;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root:not([data-theme="dark"]) {
+                --bg: #f6f6fb;
+                --surface: #ffffff;
+                --surface2: #eeeef8;
+                --border: #dcdcec;
+                --text: #14142a;
+                --muted: #5d5d78;
+                --accent: #6d3df0;
+                --accent2: #0891b2;
+                --grad: linear-gradient(135deg, #6d3df0, #0891b2);
+                color-scheme: light;
+            }
+        }
+
+        :root[data-theme="light"] {
+            --bg: #f6f6fb;
+            --surface: #ffffff;
+            --surface2: #eeeef8;
+            --border: #dcdcec;
+            --text: #14142a;
+            --muted: #5d5d78;
+            --accent: #6d3df0;
+            --accent2: #0891b2;
+            --grad: linear-gradient(135deg, #6d3df0, #0891b2);
+            color-scheme: light;
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px))
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.65;
+            overflow-x: hidden
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--bg);
+            z-index: 60
+        }
+
+        .glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(600px 400px at 85% -5%, rgba(139, 92, 246, .22), transparent 70%),
+                radial-gradient(500px 400px at -5% 40%, rgba(34, 211, 238, .12), transparent 70%)
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .wrap {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 22px;
+            position: relative;
+            z-index: 1
+        }
+
+        section {
+            padding: 84px 0
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace
+        }
+
+        /* nav */
+        nav {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 50;
+            background: color-mix(in srgb, var(--bg) 80%, transparent);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border)
+        }
+
+        nav .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 62px
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -.02em
+        }
+
+        .logo span {
+            background: var(--grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .links {
+            display: flex;
+            gap: 26px;
+            align-items: center
+        }
+
+        .links a {
+            color: var(--muted);
+            font-size: .92rem;
+            font-weight: 500;
+            transition: color .2s
+        }
+
+        .links a:hover {
+            color: var(--text)
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: .95rem;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            transition: transform .2s, border-color .2s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent)
+        }
+
+        .btn.primary {
+            background: var(--grad);
+            border: none;
+            color: #fff
+        }
+
+        .icon-btn {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem
+        }
+
+        .burger {
+            display: none
+        }
+
+        /* hero */
+        .hero {
+            min-height: calc(100vh - 62px);
+            display: flex;
+            align-items: center;
+            padding: 60px 0
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: 999px;
+            font-size: .82rem;
+            color: var(--muted)
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, .2)
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 7vw, 4.6rem);
+            line-height: 1.05;
+            letter-spacing: -.035em;
+            margin: 22px 0 14px;
+            font-weight: 800
+        }
+
+        .grad {
+            background: var(--grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+
+        .role {
+            font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+            color: var(--muted);
+            min-height: 2em
+        }
+
+        .role b {
+            color: var(--text);
+            font-weight: 600
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: var(--accent2);
+            margin-left: 3px;
+            vertical-align: -3px;
+            animation: blink 1s steps(1) infinite
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0
+            }
+        }
+
+        .hero p.lead {
+            max-width: 600px;
+            color: var(--muted);
+            font-size: 1.05rem;
+            margin: 18px 0 30px
+        }
+
+        .cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 34px;
+            margin-top: 54px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border)
+        }
+
+        .stat b {
+            display: block;
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -.02em
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: .85rem
+        }
+
+        /* headings */
+        .eyebrow {
+            color: var(--accent2);
+            font-size: .85rem;
+            margin-bottom: 8px
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            letter-spacing: -.025em;
+            margin: 0 0 38px;
+            font-weight: 800
+        }
+
+        /* about */
+        .about {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 40px;
+            align-items: start
+        }
+
+        .about p {
+            color: var(--muted);
+            margin: 0 0 16px
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px
+        }
+
+        .facts {
+            list-style: none;
+            margin: 0;
+            padding: 0
+        }
+
+        .facts li {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: .93rem
+        }
+
+        .facts li:last-child {
+            border: none
+        }
+
+        .facts span {
+            color: var(--muted)
+        }
+
+        .facts b {
+            font-weight: 600;
+            text-align: right
+        }
+
+        /* skills */
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px
+        }
+
+        .skill-grid h3 {
+            margin: 0 0 14px;
+            font-size: 1rem
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .tag {
+            padding: 5px 12px;
+            border-radius: 8px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            font-size: .82rem;
+            color: var(--text)
+        }
+
+        /* timeline */
+        .tl {
+            border-left: 2px solid var(--border);
+            padding-left: 28px;
+            margin-left: 6px;
+            position: relative
+        }
+
+        .tl::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--grad);
+            box-shadow: 0 0 0 5px rgba(139, 92, 246, .2)
+        }
+
+        .tl .when {
+            color: var(--accent2);
+            font-size: .82rem
+        }
+
+        .tl h3 {
+            margin: 6px 0 2px;
+            font-size: 1.25rem
+        }
+
+        .tl .org {
+            color: var(--muted);
+            margin-bottom: 14px
+        }
+
+        .tl ul,
+        .proj ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--muted)
+        }
+
+        .tl li,
+        .proj li {
+            margin-bottom: 6px
+        }
+
+        /* projects */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 22px
+        }
+
+        .proj {
+            display: flex;
+            flex-direction: column;
+            transition: transform .25s, border-color .25s
+        }
+
+        .proj:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent)
+        }
+
+        .proj .num {
+            font-size: .8rem;
+            color: var(--accent2)
+        }
+
+        .proj h3 {
+            margin: 8px 0 6px;
+            font-size: 1.2rem
+        }
+
+        .proj .stack {
+            margin: 10px 0 16px
+        }
+
+        .proj ul {
+            font-size: .92rem;
+            flex: 1
+        }
+
+        .badge {
+            align-self: flex-start;
+            margin-top: 16px;
+            font-size: .75rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            color: var(--muted)
+        }
+
+        /* education */
+        .edu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px
+        }
+
+        .edu h3 {
+            margin: 6px 0 4px;
+            font-size: 1.1rem
+        }
+
+        .edu p {
+            margin: 2px 0;
+            color: var(--muted);
+            font-size: .93rem
+        }
+
+        /* contact */
+        /* .contact {
+            text-align: center
+        }
+
+        .contact .card {
+            padding: 54px 24px;
+            background: radial-gradient(500px 220px at 50% 0, rgba(139, 92, 246, .18), transparent 70%), var(--surface)
+        }
+
+        .contact h2 {
+            margin-bottom: 12px
+        }
+
+        .contact p {
+            color: var(--muted);
+            max-width: 520px;
+            margin: 0 auto 28px
+        }
+        
+        .cinfo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: .9rem
+        } */
+
+        .contact .actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px
+        }
+
+        .contact .social {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center
+        }
+
+        .contact .cinfo {
+            align-items: center;
+            margin-top: 34px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto
+        }
+
+        .contact .cinfo a:hover {
+            color: var(--text)
+        }
+
+        @media (max-width:520px) {
+            .contact .sep {
+                display: none
+            }
+
+            .contact .cinfo {
+                flex-direction: column;
+                gap: 6px
+            }
+
+            .contact .social {
+                flex-direction: column;
+                width: 100%
+            }
+
+            .contact .social .btn,
+            .contact .actions>.btn {
+                width: 100%;
+                justify-content: center
+            }
+        }
+
+        footer {
+            padding: 28px 0 36px;
+            text-align: center;
+            color: var(--muted);
+            font-size: .85rem;
+            border-top: 1px solid var(--border);
+            position: relative;
+            z-index: 1
+        }
+
+        /* reveal */
+        .rv {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .7s, transform .7s
+        }
+
+        .rv.in {
+            opacity: 1;
+            transform: none
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .rv {
+                opacity: 1;
+                transform: none;
+                transition: none
+            }
+
+            .cursor {
+                animation: none
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
+
+        @media (max-width:760px) {
+            .about {
+                grid-template-columns: 1fr
+            }
+
+            .burger {
+                display: inline-block
+            }
+
+            .links {
+                position: absolute;
+                top: 62px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                background: var(--bg);
+                border-bottom: 1px solid var(--border);
+                display: none;
+                padding: 8px 22px 16px;
+                align-items: stretch
+            }
+
+            .links.open {
+                display: flex
+            }
+
+            .links a {
+                padding: 12px 0;
+                border-bottom: 1px solid var(--border)
+            }
+
+            section {
+                padding: 64px 0
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="glow"></div>
+
+    <nav>
+        <div class="wrap">
+            <a href="#home" class="logo">parth<span>.dev</span></a>
+            <div class="links" id="links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+                <button class="icon-btn" id="theme" aria-label="Toggle theme">◐</button>
+            </div>
+            <button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="wrap">
+            <span class="pill"><span class="dot"></span> Open to internship opportunities</span>
+            <h1>Hi, I’m <span class="grad">Parth Rana</span></h1>
+            <div class="role mono">&gt; <b id="typed"></b><span class="cursor"></span></div>
+            <p class="lead">Aspiring Full Stack &amp; Python developer with hands-on experience in Django, DRF, React
+                and Next.js. I build scalable web applications and REST APIs that solve real-world problems.</p>
+            <div class="cta">
+                <a href="#projects" class="btn primary">View my work →</a>
+                <a href="#contact" class="btn">Get in touch</a>
+            </div>
+            <div class="stats">
+                <div class="stat"><b>7+ mo</b><span>Internship experience</span></div>
+                <div class="stat"><b>3</b><span>Full-stack projects</span></div>
+                <div class="stat"><b>7.89</b><span>BCA CGPA</span></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="wrap">
+            <div class="eyebrow mono rv">// about</div>
+            <h2 class="rv">A developer who loves building things</h2>
+            <div class="about rv">
+                <div>
+                    <p>I’m a BCA student at C B Patel Computer College (VNSGU), Surat, graduating in 2026. I have a
+                        strong foundation in backend development, database management and building scalable web
+                        applications.</p>
+                    <p>During my internship at Comnet Development India, I built an Inventory &amp; Maintenance
+                        Management System end to end — Django REST APIs, a React frontend and a MySQL database, with
+                        room-wise tracking and reporting.</p>
+                    <p>I’m passionate about solving real-world problems and looking for an opportunity to contribute,
+                        learn and grow in software development.</p>
+                </div>
+                <div class="card">
+                    <ul class="facts">
+                        <li><span>Location</span><b>Surat, Gujarat, India</b></li>
+                        <li><span>Focus</span><b>Full Stack · Python</b></li>
+                        <li><span>Languages</span><b>English, Hindi, Gujarati</b></li>
+                        <li><span>Hobbies</span><b>Writing, Cricket, Gym</b></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="wrap">
+            <div class="eyebrow mono rv">// skills</div>
+            <h2 class="rv">Tech I work with</h2>
+            <div class="skill-grid">
+                <div class="card rv">
+                    <h3>Frontend</h3>
+                    <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span
+                            class="tag">JavaScript</span><span class="tag">React.js</span><span
+                            class="tag">Next.js</span><span class="tag">Tailwind CSS</span></div>
+                </div>
+                <div class="card rv">
+                    <h3>Backend</h3>
+                    <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span
+                            class="tag">Django REST Framework</span><span class="tag">REST APIs</span><span
+                            class="tag">PHP</span></div>
+                </div>
+                <div class="card rv">
+                    <h3>Database</h3>
+                    <div class="tags"><span class="tag">SQL</span><span class="tag">RDBMS</span><span
+                            class="tag">MySQL</span><span class="tag">SQLite3</span></div>
+                </div>
+                <div class="card rv">
+                    <h3>Soft skills</h3>
+                    <div class="tags"><span class="tag">Communication</span><span class="tag">Social
+                            networking</span><span class="tag">Problem solving</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="wrap">
+            <div class="eyebrow mono rv">// experience</div>
+            <h2 class="rv">Where I’ve worked</h2>
+            <div class="tl rv">
+                <div class="when mono">Sep 2025 — Apr 2026</div>
+                <h3>Software Development Intern</h3>
+                <div class="org">Comnet Development India</div>
+                <ul>
+                    <li>Developed an Inventory &amp; Maintenance Management System.</li>
+                    <li>Built the backend using Django and REST APIs.</li>
+                    <li>Created the frontend using React.</li>
+                    <li>Managed the database using MySQL.</li>
+                    <li>Implemented a room-wise tracking and reporting system.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="wrap">
+            <div class="eyebrow mono rv">// projects</div>
+            <h2 class="rv">Things I’ve built</h2>
+            <div class="projects">
+                <article class="card proj rv">
+                    <span class="num mono">01</span>
+                    <h3>Hotel Management System</h3>
+                    <div class="tags stack"><span class="tag">Django</span><span class="tag">React</span><span
+                            class="tag">MySQL</span><span class="tag">REST API</span></div>
+                    <ul>
+                        <li>Full-stack system for room operations, bookings and housekeeping workflows.</li>
+                        <li>RESTful APIs for managing rooms, staff and maintenance records.</li>
+                        <li>Housekeeping module with room-wise checklists, maintenance tracking and shift-based
+                            reporting.</li>
+                        <li>Admin panel for hotel operations, reports and user roles.</li>
+                        <li>Real-time updates for room status, inventory and maintenance.</li>
+                    </ul>
+                    <span class="badge">Live project</span>
+                </article>
+
+                <article class="card proj rv">
+                    <span class="num mono">02</span>
+                    <h3>Online Course Web Application</h3>
+                    <div class="tags stack"><span class="tag">React</span><span class="tag">Django</span><span
+                            class="tag">SQLite3</span></div>
+                    <ul>
+                        <li>Platform to manage courses, students and learning content.</li>
+                        <li>REST APIs for course enrollment and user management.</li>
+                        <li>Interactive React frontend with course browsing and dashboard.</li>
+                        <li>Course registration, progress tracking and content delivery.</li>
+                    </ul>
+                    <span class="badge">Full stack</span>
+                </article>
+
+                <article class="card proj rv">
+                    <span class="num mono">03</span>
+                    <h3>Online Book Store Website</h3>
+                    <div class="tags stack"><span class="tag">HTML</span><span class="tag">CSS</span><span
+                            class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">MySQL</span>
+                    </div>
+                    <ul>
+                        <li>Site to manage books, users and borrowing records.</li>
+                        <li>Responsive UI for seamless navigation.</li>
+                        <li>Book search, availability tracking and a dashboard listing all books.</li>
+                        <li>Structured MySQL storage for efficient record management.</li>
+                    </ul>
+                    <span class="badge">Full stack</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="wrap">
+            <div class="eyebrow mono rv">// education</div>
+            <h2 class="rv">Academic background</h2>
+            <div class="edu">
+                <div class="card rv">
+                    <div class="mono" style="color:var(--accent2);font-size:.82rem">June 2023 — 2026</div>
+                    <h3>Bachelor of Computer Applications (BCA)</h3>
+                    <p>C B Patel Computer College, VNSGU</p>
+                    <p><b style="color:var(--text)">CGPA:</b> 7.89</p>
+                </div>
+                <div class="card rv">
+                    <div class="mono" style="color:var(--accent2);font-size:.82rem">GSEB</div>
+                    <h3>HSC</h3>
+                    <p>T.D. Vashi Shree Saraswati Vidhya Mandir</p>
+                    <p><b style="color:var(--text)">Percentile rank:</b> 83.69</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="wrap">
+            <div class="card rv">
+                <div class="eyebrow mono">// contact</div>
+                <h2>Let’s work together</h2>
+                <p>I’m looking for an internship where I can contribute, learn and grow. Have an opportunity or a
+                    project in mind? Say hello.</p>
+
+                <div class="actions">
+                    <a class="btn primary" href="mailto:parthrana1304@gmail.com">✉ parthrana1304@gmail.com</a>
+                    <div class="social">
+                        <a class="btn" href="https://www.linkedin.com/in/parth-rana-581876340" target="_blank"
+                            rel="noopener">LinkedIn ↗</a>
+                        <a class="btn" href="https://www.fiverr.com/parthrana_13" target="_blank" rel="noopener">Hire me
+                            on Fiverr ↗</a>
+                    </div>
+                </div>
+
+                <div class="cinfo">
+                    <a href="tel:+918154039978">📞 +91 81540 39978</a>
+                    <span class="sep">·</span>
+                    <span>📍 Surat, Gujarat, India</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>© <span id="yr"></span> Parth Rana. Built with HTML, CSS &amp; JavaScript.</footer>
+
+    <script>
+        // year
+        document.getElementById('yr').textContent = new Date().getFullYear();
+
+        // mobile menu
+        const links = document.getElementById('links');
+        document.getElementById('burger').onclick = () => links.classList.toggle('open');
+        links.querySelectorAll('a').forEach(a => a.onclick = () => links.classList.remove('open'));
+
+        // theme toggle (kept in memory only)
+        const root = document.documentElement;
+        document.getElementById('theme').onclick = () => {
+            const isLight = getComputedStyle(root).getPropertyValue('color-scheme').trim() === 'light';
+            root.setAttribute('data-theme', isLight ? 'dark' : 'light');
+        };
+
+        // typing effect
+        const roles = ['Full Stack Developer', 'Python & Django Developer', 'React & Next.js Developer', 'REST API Builder'];
+        const el = document.getElementById('typed');
+        let r = 0, c = 0, del = false;
+        (function tick() {
+            const word = roles[r];
+            el.textContent = word.slice(0, c);
+            if (!del && c === word.length) { del = true; return setTimeout(tick, 1400); }
+            if (del && c === 0) { del = false; r = (r + 1) % roles.length; }
+            c += del ? -1 : 1;
+            setTimeout(tick, del ? 40 : 80);
+        })();
+
+        // scroll reveal
+        const io = new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }), { threshold: .12 });
+        document.querySelectorAll('.rv').forEach(n => io.observe(n));
+    </script>
+</body>
+
+</html>
